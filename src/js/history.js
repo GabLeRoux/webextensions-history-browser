@@ -4,7 +4,7 @@ require('./ColReorderWithResize');
 
 let jQuery = require('jquery');
 
-let {escape_html, render_url, render_date} = require('./render');
+let {render_title, render_url, render_date} = require('./render');
 
 var browser = require("webextension-polyfill");
 
@@ -71,7 +71,7 @@ function build_table(historyItems) {
         pageLength: 50, // todo: setting
         columnDefs: [
             {render: render_url, targets: 1},
-            {render: escape_html, targets: 2},
+            {render: render_title, targets: 2},
             {render: render_date, targets: 3},
             {visible: false, targets: [0]}, // hides id column
             {visible: false, targets: [5]} // hides typedCount column

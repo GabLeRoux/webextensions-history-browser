@@ -13,8 +13,16 @@ function escape_html(text) {
         .replace(/"/g, '&quot;');
 }
 
+// DataTables also asks for values to sort and search on, those must stay raw
+function render_title(title, type) {
+    return type === 'display' ? escape_html(title) : title;
+}
+
 // make url column clickable
-function render_url(url) {
+function render_url(url, type) {
+    if (type !== 'display') {
+        return url;
+    }
     let escaped = escape_html(url);
     return '<a class="break-all" href="' + escaped + '" target="_blank">' + escaped + '</a>';
 }
@@ -23,4 +31,4 @@ function render_date(date) {
     return date ? moment(date).format(default_datetime_format) : '';
 }
 
-module.exports = {escape_html, render_url, render_date};
+module.exports = {render_title, render_url, render_date};
