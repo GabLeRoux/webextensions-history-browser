@@ -6,6 +6,8 @@
 
 **Simple browser extension that helps you browse history like a boss.**
 
+**This version has been updated to use Manifest V3 for improved security and modern browser compatibility.**
+
 **[Download Firefox addon](https://addons.mozilla.org/en-US/firefox/addon/webextensions-history-browser/)** :v:
 
 Firefox's default history sidebar is limited and the history browsing popup would benefit from some more features. It doesn't let you filter easily by date range as of September 2017. Other extensions that can do it aren't compatible with  **Firefox 57+** anymore, only work in firefox and/or aren't open source. This extension tries to solve all of these :rocket:
@@ -27,8 +29,7 @@ Firefox's default history sidebar is limited and the history browsing popup woul
 
 Feel free to send merge requests if you'd like to try and solve some of these :v:
 
-- [ ] Add tests 
-- [ ] **Add a datetime picker range to filter by dates (library already installed)**
+- [ ] **Add a datetime picker range to filter by dates**
 - [ ] Add a setting for the date format for `Last visit time` column (See [#3](https://github.com/GabLeRoux/webextensions-history-browser/issues/3))
 - [ ] Convert icon to svg (it's already a vector based icon in `resources`)
 - [ ] Improve title search by using `browser.history` query
@@ -62,12 +63,16 @@ npm install
 NODE_ENV=production npm run build
 ```
 
-The WebExtension in the [addon](addon/) folder should now work.
+The WebExtension in the `dist` folder should now work. It needs Firefox 121 or later.
+
+Run the checks with `npm test` and `npm run lint` (the linter reads the `dist` folder, so build first).
 
 ## Live-development
 
 ```bash
 NODE_ENV=development npm run start
+# in another terminal, opens Firefox with a temporary profile and reloads on changes
+npx web-ext run -s dist
 ```
 
 ## Release
@@ -77,10 +82,9 @@ This will need some improvements, but here are personal notes I took:
 ```bash
 npm i
 npm version patch
-# todo: update addon/manifest.json automatically based on package.json, for now, update the file manually
 NODE_ENV=production npm run build
 git push --tags
-cd build
+cd dist
 zip -r webextensions-history-browser.zip ./*
 ```
 

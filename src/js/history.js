@@ -2,17 +2,15 @@ require('datatables.net-bs');
 require('datatables.net-bs/css/dataTables.bootstrap.css');
 require('./ColReorderWithResize');
 
-let moment = require('moment');
 let jQuery = require('jquery');
+
+let {render_title, render_url, render_date} = require('./render');
 
 var browser = require("webextension-polyfill");
 
 require('../css/main.css');
 
 let maxResult = 5000;
-// Refer to https://momentjs.com/ for available formats
-// Empty string defaults to ISO8601 which is built to sort lexicographically
-let default_datetime_format = '';
 
 let columns = [
     {title: "id"},
@@ -60,7 +58,7 @@ function build_table(historyItems) {
             historyItem.id || "",
             historyItem.url || "",
             historyItem.title || "",
-            new Date(historyItem.lastVisitTime) || "",
+            historyItem.lastVisitTime ? new Date(historyItem.lastVisitTime) : "",
             historyItem.visitCount || "",
             historyItem.typedCount || "",
         ])
@@ -72,23 +70,9 @@ function build_table(historyItems) {
         columns: columns,
         pageLength: 50, // todo: setting
         columnDefs: [
-            {
-                // make url column clickable
-                render: function (data, type, row) {
-                    return '<a class="break-all" href="' + data + '" target="_blank">' + data + '</a>';
-                },
-                targets: 1
-            },
-            {
-                // last visit time format
-                // todo: try to use this instead:
-                // render: jQuery.fn.dataTable.render.moment('MMMM Do YYYY, h:mm:ss'),
-                // I'm always getting "TypeError: jQuery.fn.dataTable.render.moment is not a function" no matter how I try
-                render: function (data, type, row) {
-                    return moment(data).format(default_datetime_format);
-                },
-                targets: 3
-            },
+            {render: render_url, targets: 1},
+            {render: render_title, targets: 2},
+            {render: render_date, targets: 3},
             {visible: false, targets: [0]}, // hides id column
             {visible: false, targets: [5]} // hides typedCount column
         ],
