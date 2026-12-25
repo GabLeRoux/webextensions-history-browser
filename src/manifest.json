@@ -4,20 +4,27 @@
   "version": "1.0.2",
   "description": "Browse your firefox history like a boss.",
   "icons": {
-    "32": "history-32.png"
+    "32": "icons/history-32.png"
   },
   "permissions": [
     "history",
     "tabs"
   ],
   "action": {
-    "default_icon": "history-32.png",
+    "default_icon": "icons/history-32.png",
     "default_title": "History browser"
   },
   "background": {
+    "scripts": ["background.bundle.js"],
     "service_worker": "background.bundle.js"
   },
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{d6705d96-0c6e-4ef7-a462-1cce42cd669c}",
+      "strict_min_version": "121.0"
+    }
   }
 }
