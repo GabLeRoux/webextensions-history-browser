@@ -1,7 +1,7 @@
 let moment = require('moment');
 
 // Refer to https://momentjs.com/ for available formats
-// Empty string defaults to ISO8601 which is built to sort lexicographically
+// Empty string defaults to ISO8601 for display and search
 let default_datetime_format = '';
 
 // DataTables writes cells as HTML, and page titles and urls are controlled by the visited sites
@@ -27,8 +27,14 @@ function render_url(url, type) {
     return '<a class="break-all" href="' + escaped + '" target="_blank">' + escaped + '</a>';
 }
 
-function render_date(date) {
-    return date ? moment(date).format(default_datetime_format) : '';
+function render_date(date, type) {
+    if (!date) {
+        return '';
+    }
+    if (type === 'sort' || type === 'type') {
+        return date.getTime();
+    }
+    return moment(date).format(default_datetime_format);
 }
 
 module.exports = {render_title, render_url, render_date};
