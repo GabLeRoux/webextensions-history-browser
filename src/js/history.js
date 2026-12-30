@@ -58,7 +58,7 @@ function build_table(historyItems) {
             historyItem.id || "",
             historyItem.url || "",
             historyItem.title || "",
-            historyItem.lastVisitTime ? new Date(historyItem.lastVisitTime) : "",
+            historyItem.lastVisitTime == null ? "" : new Date(historyItem.lastVisitTime),
             historyItem.visitCount || "",
             historyItem.typedCount || "",
         ])
